@@ -41,7 +41,7 @@ export default function AdminDashboard() {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const res = await fetch('http://localhost:5050/api/admin/dashboard-stats');
+        const res = await fetch('https://smarttransit-rk5y.onrender.com/api/admin/dashboard-stats');
         const data = await res.json();
         setStats(data);
       } catch (err) {

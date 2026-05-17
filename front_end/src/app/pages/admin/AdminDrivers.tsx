@@ -22,7 +22,7 @@ export default function AdminDrivers() {
         sort: sortBy
       }).toString();
 
-      const res = await fetch(`http://localhost:5050/api/admin/drivers?${queryParams}`);
+      const res = await fetch(`https://smarttransit-rk5y.onrender.com/api/admin/drivers?${queryParams}`);
       const data = await res.json();
       if (Array.isArray(data)) setDrivers(data);
     } catch (err) {
@@ -38,8 +38,8 @@ export default function AdminDrivers() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const url = isEditing 
-        ? `http://localhost:5050/api/admin/drivers/${formData.id_sofer}` 
-        : 'http://localhost:5050/api/admin/drivers';
+        ? `https://smarttransit-rk5y.onrender.com/api/admin/drivers/${formData.id_sofer}` 
+        : 'https://smarttransit-rk5y.onrender.com/api/admin/drivers';
     const method = isEditing ? 'PUT' : 'POST';
 
     await fetch(url, {
@@ -54,13 +54,13 @@ export default function AdminDrivers() {
 
   const handleDelete = async (id: number) => {
     if(!confirm("Dezactivezi acest șofer?")) return;
-    await fetch(`http://localhost:5050/api/admin/drivers/${id}`, { method: 'DELETE' });
+    await fetch(`https://smarttransit-rk5y.onrender.com/api/admin/drivers/${id}`, { method: 'DELETE' });
     fetchDrivers();
   };
 
   const handleActivate = async (id: number) => {
     if(!confirm("Re-activezi acest șofer?")) return;
-    await fetch(`http://localhost:5050/api/admin/drivers/${id}/activate`, { method: 'PUT' });
+    await fetch(`https://smarttransit-rk5y.onrender.com/api/admin/drivers/${id}/activate`, { method: 'PUT' });
     fetchDrivers();
   };
 

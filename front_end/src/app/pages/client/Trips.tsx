@@ -18,7 +18,7 @@ export default function ClientTrips() {
           return;
         }
 
-        const response = await fetch(`http://localhost:5050/api/curse/${clientId}`);
+        const response = await fetch(`https://smarttransit-rk5y.onrender.com/api/curse/${clientId}`);
         if (response.ok) {
           const data = await response.json();
           setTrips(data);

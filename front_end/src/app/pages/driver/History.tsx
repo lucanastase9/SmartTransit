@@ -20,7 +20,7 @@ export default function DriverHistory() {
         return;
       }
 
-      const response = await fetch(`http://localhost:5050/api/driver-history/${driverId}`, {
+      const response = await fetch(`https://smarttransit-rk5y.onrender.com/api/driver-history/${driverId}`, {
         cache: 'no-store'
       });
 

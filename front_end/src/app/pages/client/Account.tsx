@@ -35,8 +35,8 @@ export default function ClientAccount() {
         return;
       }
 
-      const profileRes = await fetch(`http://localhost:5050/api/client-stats/${clientId}`);
-      const tripsRes = await fetch(`http://localhost:5050/api/curse/${clientId}`);
+      const profileRes = await fetch(`https://smarttransit-rk5y.onrender.com/api/client-stats/${clientId}`);
+      const tripsRes = await fetch(`https://smarttransit-rk5y.onrender.com/api/curse/${clientId}`);
 
       if (profileRes.ok && tripsRes.ok) {
         const profileData = await profileRes.json();
@@ -78,7 +78,7 @@ export default function ClientAccount() {
 
   const handleSave = async () => {
     try {
-      const response = await fetch('http://localhost:5050/api/update-profile', {
+      const response = await fetch('https://smarttransit-rk5y.onrender.com/api/update-profile', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(editData),
@@ -100,7 +100,7 @@ export default function ClientAccount() {
     if (!window.confirm("Ești sigur că vrei să ștergi definitiv acest profil? Toate datele vor fi pierdute.")) return;
 
     try {
-      const response = await fetch(`http://localhost:5050/api/delete-client/${client.id_client}`, {
+      const response = await fetch(`https://smarttransit-rk5y.onrender.com/api/delete-client/${client.id_client}`, {
         method: 'DELETE'
       });
 

@@ -11,7 +11,7 @@ export default function AdminDriverDetails() {
   useEffect(() => {
     const fetchDetails = async () => {
       try {
-        const res = await fetch(`http://localhost:5050/api/admin/drivers/${id}/details`);
+        const res = await fetch(`https://smarttransit-rk5y.onrender.com/api/admin/drivers/${id}/details`);
         if (res.ok) {
           const result = await res.json();
           setData(result);

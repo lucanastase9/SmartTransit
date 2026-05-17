@@ -61,7 +61,7 @@ export default function ClientNewRide() {
 
   const checkActiveRide = async (clientId: number) => {
     try {
-      const res = await fetch(`http://localhost:5050/api/client-active-ride/${clientId}`, { cache: 'no-store' });
+      const res = await fetch(`https://smarttransit-rk5y.onrender.com/api/client-active-ride/${clientId}`, { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
         setActiveRide(data);
@@ -79,7 +79,7 @@ export default function ClientNewRide() {
     if (!activeRide) return;
 
     try {
-      await fetch('http://localhost:5050/api/update-tip', {
+      await fetch('https://smarttransit-rk5y.onrender.com/api/update-tip', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id_cursa: activeRide.id_cursa, tips: amount })
@@ -94,7 +94,7 @@ export default function ClientNewRide() {
     if (!discountCodeInput || !activeRide) return;
 
     try {
-      const response = await fetch('http://localhost:5050/api/apply-discount', {
+      const response = await fetch('https://smarttransit-rk5y.onrender.com/api/apply-discount', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id_cursa: activeRide.id_cursa, cod_discount: discountCodeInput.toUpperCase() })
@@ -116,7 +116,7 @@ export default function ClientNewRide() {
     if (!activeRide || !activeRide.id_cursa) return;
 
     try {
-      const response = await fetch(`http://localhost:5050/api/cancel-ride/${activeRide.id_cursa}`, { method: 'PUT' });
+      const response = await fetch(`https://smarttransit-rk5y.onrender.com/api/cancel-ride/${activeRide.id_cursa}`, { method: 'PUT' });
       const data = await response.json();
       if (data.success) {
         alert("Cursa a fost anulată.");
@@ -138,7 +138,7 @@ export default function ClientNewRide() {
 
     try {
       const savedUser = JSON.parse(localStorage.getItem('user') || '{}');
-      const response = await fetch('http://localhost:5050/api/submit-review', {
+      const response = await fetch('https://smarttransit-rk5y.onrender.com/api/submit-review', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -215,7 +215,7 @@ export default function ClientNewRide() {
       const car = carTypes.find(c => c.id === selectedCar);
       const finalPrice = car ? (distNum * car.rate) : (distNum * 2.90);
 
-      const response = await fetch('http://localhost:5050/api/create-ride', {
+      const response = await fetch('https://smarttransit-rk5y.onrender.com/api/create-ride', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
